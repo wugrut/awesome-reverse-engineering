@@ -1,3 +1,7 @@
 .DS_Store
 .lycheecache
 lychee/
+.venv/
+__pycache__/
+*.pyc
+
