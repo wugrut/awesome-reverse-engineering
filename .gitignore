@@ -5,6 +5,7 @@ lychee/
 __pycache__/
 *.pyc
 .ghidra_tmp/
+ghidra_tmp/
 re_output/
 .tmp_scripts/
 

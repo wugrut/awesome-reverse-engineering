@@ -25,7 +25,7 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 if (-not $OutDir) {
     $OutDir = Join-Path $RepoRoot "re_output"
 }
-$TmpDir = Join-Path $RepoRoot ".ghidra_tmp"
+$TmpDir = Join-Path $RepoRoot "ghidra_tmp"
 
 # Resolve target binary
 if (-not (Test-Path -LiteralPath $Binary)) {
@@ -68,7 +68,7 @@ if ($NoAnalysis) {
 }
 
 $ArgsList += "-postScript"
-$ArgsList += "export_decompiled.py"
+$ArgsList += "ExportDecompiled.java"
 $ArgsList += $OutDir
 if ($Filter) {
     $ArgsList += $Filter
@@ -77,5 +77,5 @@ $ArgsList += "-deleteProject"
 
 Write-Host "[*] Running Ghidra Headless on: $BinaryPath"
 Write-Host "[*] Output directory: $OutDir"
-& $GhidraHeadless @ArgsList
+"" | & $GhidraHeadless @ArgsList
 exit $LASTEXITCODE
